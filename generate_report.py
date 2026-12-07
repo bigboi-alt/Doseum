@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 import os
 
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-OUTPUT_FILE = os.path.join(BASE_DIR, "PharmaTrack_Project_Report_Updated_v3.docx")
+OUTPUT_FILE = os.path.join(BASE_DIR, "PharmaTrack_Project_Report_Updated_v4.docx")
 
 doc = Document()
 
@@ -302,6 +302,7 @@ toc_items = [
     ("18.", "Common Viva Questions & Answers"),
     ("19.", "Conclusion"),
     ("20.", "Bibliography"),
+    ("21.", "Checkout Barcode Scanner"),
 ]
 
 add_table_simple(["S.No.", "Topic"], toc_items)
@@ -1258,6 +1259,41 @@ bib_items = [
 ]
 for i, item in enumerate(bib_items, 1):
     add_para(f"{i}. {item}", align='justify')
+
+
+# ============================================================
+# CHAPTER 21: CHECKOUT BARCODE SCANNER
+# ============================================================
+add_heading_styled("21. Checkout Barcode Scanner", level=1)
+add_para(
+    "The PharmaTrack demo includes a barcode scanner in Checkout for finding a medicine quickly. "
+    "A phone or computer camera can read supported product barcodes in a secure browser. A handheld "
+    "scanner that types its result like a keyboard, or manual code entry, remains available as a fallback.",
+    align='justify'
+)
+add_heading_styled("How the scanner works", level=2)
+add_bullet("Open Checkout and choose Scan barcode. The browser asks for camera access only after this action.")
+add_bullet("Center the barcode in the camera frame, or type or scan a code into the entry field.")
+add_bullet("PharmaTrack looks for an exact match in the medicine Barcode, SKU, Medicine ID, or batch number fields.")
+add_bullet("A matching in-date medicine is added to the current basket. The operator still reviews the basket and completes the sale separately.")
+add_bullet("Closing the scanner stops the camera. The demo does not save or upload camera frames.")
+add_heading_styled("Setting up medicine codes", level=2)
+add_para(
+    "The original sample CSV records do not include real retail barcodes. To try a packaged medicine, "
+    "open CSV Records, enter its actual barcode in the medicine's Barcode column, and save the demo. "
+    "The code is stored with that browser's demo record and can be exported with the medicines CSV. "
+    "A scanner can decode a barcode, but it cannot identify a product until that code is linked to a medicine record.",
+    align='justify'
+)
+add_heading_styled("Availability and limits", level=2)
+add_para(
+    "Camera reading depends on browser support for barcode detection and camera permission. Hosted use "
+    "requires HTTPS. If camera scanning is unavailable or permission is declined, use a keyboard-wedge "
+    "scanner or enter a code manually. The demo matches product records; it does not verify prescriptions, "
+    "recommend doses, or replace the operator's checks. A production system should validate codes against "
+    "a trusted product catalogue and record scan and sale events in its database.",
+    align='justify'
+)
 
 
 # ============================================================

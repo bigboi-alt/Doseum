@@ -15,6 +15,8 @@ let dashboardChart = 'revenue';
 let dashboardRange = '7';
 let salesRange = 'all';
 let expandedSalesDate = '';
+let barcodeStream = null;
+let barcodeActive = false;
 let calendarMonth = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
 let calendarDate = '';
 let toastTimer;
@@ -59,6 +61,7 @@ async function start() {
     state.payments ||= [];
     state.calendarEvents ||= [];
     calendarDate ||= todayISO();
+    ensureBarcodeFields();
     saveState();
   } catch (error) {
     $('#page-root').innerHTML = `<div class="load-error"><h1>Start the demo from the project folder</h1><p>Open a terminal in the PharmaTrack folder and run <code>python -m http.server 8000</code>, then visit <code>http://localhost:8000</code>. The demo loads its sample CSV files from the project.</p><a class="app-button primary" href="index.html">Back to product page</a></div>`;
@@ -75,9 +78,10 @@ async function start() {
 }
 function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 async function resetState() {
-  try { state = await sampleState(); state.movements = []; state.payments = []; state.calendarEvents = []; cart = []; saveState(); render(); notify('Sample data restored.'); }
+  try { state = await sampleState(); state.movements = []; state.payments = []; state.calendarEvents = []; ensureBarcodeFields(); cart = []; saveState(); render(); notify('Sample data restored.'); }
   catch { notify('Could not reload the sample files.'); }
 }
+function ensureBarcodeFields() { state.medicines.forEach((medicine) => { if (!Object.hasOwn(medicine, 'Barcode')) medicine.Barcode = ''; }); }
 function navigate(page) {
   if (!LABELS[page]) return;
   activePage = page;
@@ -92,7 +96,7 @@ function handleHash() {
 function keyboardShortcuts(event) {
   if (event.key === '/' && !['INPUT', 'TEXTAREA'].includes(document.activeElement.tagName)) { event.preventDefault(); navigate('inventory'); setTimeout(() => $('#inventory-search')?.focus(), 30); }
   if (event.altKey && /^[1-8]$/.test(event.key)) { const pages = ['dashboard', 'pos', 'sales', 'inventory', 'batches', 'receivables', 'analytics', 'workbook']; navigate(pages[Number(event.key) - 1]); }
-  if (event.key === 'Escape') $('#modal-root').innerHTML = '';
+  if (event.key === 'Escape') closeBarcodeScanner();
 }
 function notify(message) {
   const toast = $('#toast'); toast.textContent = message; toast.classList.add('show');
@@ -201,7 +205,7 @@ function renderPOS() {
   const q = productQuery.trim().toLowerCase();
   const products = state.medicines.filter((m) => Number(m.Stock) > 0 && daysUntil(m.ExpiryDate) >= 0 && Object.values(m).some((v) => String(v).toLowerCase().includes(q))).sort((a, b) => daysUntil(a.ExpiryDate) - daysUntil(b.ExpiryDate)).slice(0, 24);
   const subtotal = cart.reduce((sum, x) => sum + Number(x.SellingPrice) * x.quantity, 0);
-  return `${pageHead('Checkout', 'Add items to a basket, then complete one sale. Expired batches cannot be sold.', `<button class="app-button" data-goto="inventory">View inventory ↗</button>`)}<div class="pos-layout"><section class="app-card table-card"><div class="table-toolbar"><label class="search-field"><span>⌕</span><input id="product-search" placeholder="Search name, strength, or batch…" value="${esc(productQuery)}"></label><span class="toolbar-spacer"></span><span class="cell-sub">${products.length} products available</span></div><div class="product-grid">${products.map((m) => `<button class="product-card" data-action="cart-add" data-id="${esc(m.MedicineID)}"><span class="product-category">${esc(m.Category)} · ${esc(m.BatchNo)}</span><b>${esc(m.Name)}</b><small>${esc(m.Manufacturer)} · ${qty(m.Stock)} in stock</small><span class="product-bottom"><strong>${money(m.SellingPrice)}</strong><span>EXP ${day(m.ExpiryDate)}</span></span></button>`).join('') || `<div class="empty-state">No matching in-date stock. Check the batches page.</div>`}</div></section><aside class="app-card panel cart-card"><div class="panel-title"><div><h2>Current sale</h2><p>New multi-item receipt</p></div><button data-action="clear-cart">Clear</button></div>${cart.length ? `<div class="cart-items">${cart.map((item) => `<div class="cart-line"><div><b>${esc(item.Name)}</b><small>${esc(item.BatchNo)} · ${money(item.SellingPrice)} each</small></div><div class="qty-control"><button data-action="cart-qty" data-id="${esc(item.MedicineID)}" data-delta="-1">−</button><span>${item.quantity}</span><button data-action="cart-qty" data-id="${esc(item.MedicineID)}" data-delta="1">＋</button></div></div>`).join('')}</div>` : `<div class="cart-empty"><span>▣</span>Choose an item to start a sale.<br>Batch stock will update at checkout.</div>`}<div class="cart-total"><div class="total-row"><span>Items</span><span>${cart.reduce((n, x) => n + x.quantity, 0)}</span></div><div class="total-row grand"><span>Total</span><span>${money(subtotal)}</span></div><button class="app-button primary" data-action="complete-sale" ${cart.length ? '' : 'disabled'}>Complete sale <span>→</span></button></div></aside></div>`;
+  return `${pageHead('Checkout', 'Add items to a basket, then complete one sale. Expired batches cannot be sold.', `<button class="app-button" data-goto="inventory">View inventory ↗</button>`)}<div class="pos-layout"><section class="app-card table-card"><div class="table-toolbar"><label class="search-field"><span>⌕</span><input id="product-search" placeholder="Search name, strength, or batch…" value="${esc(productQuery)}"></label><button class="app-button scan-button" data-action="barcode-open">▦ Scan barcode</button><span class="toolbar-spacer"></span><span class="cell-sub">${products.length} products available</span></div><div class="product-grid">${products.map((m) => `<button class="product-card" data-action="cart-add" data-id="${esc(m.MedicineID)}"><span class="product-category">${esc(m.Category)} · ${esc(m.BatchNo)}</span><b>${esc(m.Name)}</b><small>${esc(m.Manufacturer)} · ${qty(m.Stock)} in stock</small><span class="product-bottom"><strong>${money(m.SellingPrice)}</strong><span>EXP ${day(m.ExpiryDate)}</span></span></button>`).join('') || `<div class="empty-state">No matching in-date stock. Check the batches page.</div>`}</div></section><aside class="app-card panel cart-card"><div class="panel-title"><div><h2>Current sale</h2><p>New multi-item receipt</p></div><button data-action="clear-cart">Clear</button></div>${cart.length ? `<div class="cart-items">${cart.map((item) => `<div class="cart-line"><div><b>${esc(item.Name)}</b><small>${esc(item.BatchNo)} · ${money(item.SellingPrice)} each</small></div><div class="qty-control"><button data-action="cart-qty" data-id="${esc(item.MedicineID)}" data-delta="-1">−</button><span>${item.quantity}</span><button data-action="cart-qty" data-id="${esc(item.MedicineID)}" data-delta="1">＋</button></div></div>`).join('')}</div>` : `<div class="cart-empty"><span>▣</span>Choose an item to start a sale.<br>Batch stock will update at checkout.</div>`}<div class="cart-total"><div class="total-row"><span>Items</span><span>${cart.reduce((n, x) => n + x.quantity, 0)}</span></div><div class="total-row grand"><span>Total</span><span>${money(subtotal)}</span></div><button class="app-button primary" data-action="complete-sale" ${cart.length ? '' : 'disabled'}>Complete sale <span>→</span></button></div></aside></div>`;
 }
 function renderReceivables() {
   const due = state.credits.reduce((n, c) => n + Number(c.BalanceDue || 0), 0);
@@ -368,6 +372,9 @@ function handleAction(button) {
     const list = workbookData(workbookTab); const key = Object.keys(list[0] || {})[workbookSelection.col]; if (key) { list.sort((a, b) => String(a[key] ?? '').localeCompare(String(b[key] ?? ''), undefined, { numeric: true }) * (button.dataset.sort === 'desc' ? -1 : 1)); button.dataset.sort = button.dataset.sort === 'desc' ? 'asc' : 'desc'; saveState(); render(); notify(`Sorted by ${key}.`); }
   }
   if (action === 'cart-add') addToCart(id);
+  if (action === 'barcode-open') openBarcodeScanner();
+  if (action === 'barcode-close') closeBarcodeScanner();
+  if (action === 'barcode-find') resolveScannedBarcode($('#barcode-manual')?.value || '');
   if (action === 'cart-qty') changeCart(id, Number(button.dataset.delta));
   if (action === 'clear-cart') { cart = []; render(); }
   if (action === 'complete-sale') completeSale();
@@ -385,6 +392,54 @@ function addToCart(id) {
   if (inCart >= Number(med.Stock)) { notify('Basket quantity cannot exceed available batch stock.'); return; }
   if (current) current.quantity++; else cart.push({ MedicineID: med.MedicineID, Name: med.Name, Category: med.Category, BatchNo: med.BatchNo, SellingPrice: Number(med.SellingPrice), quantity: 1 });
   render();
+}
+function openBarcodeScanner() {
+  $('#modal-root').innerHTML = `<div class="modal-backdrop scanner-backdrop" id="scanner-backdrop"><section class="modal-card scanner-modal" role="dialog" aria-modal="true" aria-labelledby="scanner-title"><div class="scanner-heading"><div><span class="scanner-kicker">CHECKOUT</span><h2 id="scanner-title">Scan a medicine barcode</h2><p>Center the barcode in the frame. You can also enter a code below.</p></div><button class="scanner-close" data-action="barcode-close" aria-label="Close scanner">×</button></div><div class="scanner-view"><video id="barcode-video" autoplay muted playsinline></video><div class="scanner-frame"><i></i><i></i><i></i><i></i><span class="scanner-line"></span></div><div class="scanner-status" id="scanner-status" role="status">Starting camera…</div></div><div class="scanner-manual-row"><label for="barcode-manual">Barcode or internal item code</label><div><input id="barcode-manual" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Scan with a handheld scanner or type code"><button class="app-button primary" data-action="barcode-find">Find item</button></div></div><p class="scanner-note">Camera access is used only while this scanner is open. For a match, add the product’s barcode in CSV Records first.</p></section></div>`;
+  $('.scanner-backdrop').addEventListener('click', (event) => { if (event.target.id === 'scanner-backdrop') closeBarcodeScanner(); });
+  $('[data-action="barcode-close"]')?.addEventListener('click', closeBarcodeScanner);
+  $('[data-action="barcode-find"]')?.addEventListener('click', () => resolveScannedBarcode($('#barcode-manual')?.value || ''));
+  $('#barcode-manual')?.addEventListener('keydown', (event) => { if (event.key === 'Enter') { event.preventDefault(); resolveScannedBarcode(event.target.value); } });
+  startBarcodeCamera();
+}
+async function startBarcodeCamera() {
+  const status = $('#scanner-status'); const video = $('#barcode-video');
+  const Detector = window.BarcodeDetector;
+  if (!Detector) { status.textContent = 'Camera barcode reading is not available in this browser. Use the code field below.'; $('#barcode-manual')?.focus(); return; }
+  if (!navigator.mediaDevices?.getUserMedia) { status.textContent = 'This page cannot open a camera here. Use the code field below.'; $('#barcode-manual')?.focus(); return; }
+  try {
+    const supported = typeof Detector.getSupportedFormats === 'function' ? await Detector.getSupportedFormats() : ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code'];
+    const formats = ['ean_13','ean_8','upc_a','upc_e','code_128','code_39','itf','qr_code'].filter((format) => supported.includes(format));
+    if (!formats.length) throw new Error('This browser does not support common barcode formats.');
+    const detector = new Detector({ formats });
+    const stream = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: { ideal: 'environment' } } });
+    if (!$('#scanner-backdrop')) { stream.getTracks().forEach((track) => track.stop()); return; }
+    barcodeStream = stream; video.srcObject = barcodeStream; await video.play(); barcodeActive = true; status.textContent = 'Camera ready · hold the barcode inside the frame';
+    while (barcodeActive && $('#barcode-video')) {
+      if (video.readyState >= 2) {
+        const found = await detector.detect(video);
+        if (found.length && found[0].rawValue) { const value = found[0].rawValue; $('#barcode-manual').value = value; barcodeActive = false; barcodeStream?.getTracks().forEach((track) => track.stop()); barcodeStream = null; video.srcObject = null; resolveScannedBarcode(value); return; }
+      }
+      await new Promise((resolve) => setTimeout(resolve, 120));
+    }
+  } catch (error) {
+    barcodeActive = false; barcodeStream?.getTracks().forEach((track) => track.stop()); barcodeStream = null; if (video) video.srcObject = null;
+    const message = error.name === 'NotAllowedError' ? 'Camera permission was declined. Enter a barcode below.' : error.name === 'NotFoundError' ? 'No camera was found. Enter a barcode below.' : `${error.message || 'Camera unavailable.'} Enter a barcode below.`;
+    const currentStatus = $('#scanner-status'); if (currentStatus) currentStatus.textContent = message;
+    $('#barcode-manual')?.focus();
+  }
+}
+function closeBarcodeScanner() {
+  barcodeActive = false;
+  barcodeStream?.getTracks().forEach((track) => track.stop()); barcodeStream = null;
+  const video = $('#barcode-video'); if (video) video.srcObject = null;
+  $('#modal-root').innerHTML = '';
+}
+function resolveScannedBarcode(raw) {
+  const code = String(raw || '').trim(); if (!code) return notify('Scan or enter a barcode first.');
+  const normalized = code.toUpperCase().replace(/[^A-Z0-9]/g, '');
+  const medicine = state.medicines.find((item) => [item.Barcode, item.BarcodeNumber, item.SKU, item.MedicineID, item.BatchNo].some((candidate) => String(candidate || '').toUpperCase().replace(/[^A-Z0-9]/g, '') === normalized));
+  if (!medicine) { $('#scanner-status').textContent = 'No exact match. Add this barcode to the product in CSV Records, then scan again.'; notify('Barcode not assigned to a medicine yet.'); return; }
+  closeBarcodeScanner(); addToCart(medicine.MedicineID);
 }
 function changeCart(id, delta) {
   const item = cart.find((x) => x.MedicineID === id); const med = state.medicines.find((x) => x.MedicineID === id); if (!item || !med) return;
@@ -434,7 +489,7 @@ function openBatchModal() {
     if (daysUntil(v.expiry) < 0) return notify('The expiry date must be today or later.'), false;
     if (state.medicines.some((m) => m.BatchNo.toLowerCase() === v.batch.trim().toLowerCase())) return notify('That batch number already exists.'), false;
     const max = Math.max(0, ...state.medicines.map((m) => Number(String(m.MedicineID).replace(/\D/g, '')) || 0));
-    const newMed = { MedicineID: `M${String(max + 1).padStart(3, '0')}`, Name: v.name.trim(), Category: v.category.trim(), Manufacturer: v.manufacturer.trim() || '—', BatchNo: v.batch.trim(), MfgDate: todayISO(), ExpiryDate: v.expiry, CostPrice: Number(v.cost).toFixed(2), SellingPrice: Number(v.price).toFixed(2), Stock: Number(v.stock) };
+    const newMed = { MedicineID: `M${String(max + 1).padStart(3, '0')}`, Name: v.name.trim(), Category: v.category.trim(), Manufacturer: v.manufacturer.trim() || '—', BatchNo: v.batch.trim(), Barcode: '', MfgDate: todayISO(), ExpiryDate: v.expiry, CostPrice: Number(v.cost).toFixed(2), SellingPrice: Number(v.price).toFixed(2), Stock: Number(v.stock) };
     state.medicines.push(newMed);
     state.movements.push({ Date: `${todayISO()} ${new Date().toTimeString().slice(0, 8)}`, MedicineID: newMed.MedicineID, BatchNo: newMed.BatchNo, Type: 'Received', Quantity: Number(v.stock), Before: 0, After: Number(v.stock), Reference: 'New batch received' });
     saveState(); render(); notify('New batch received and added to inventory.');
@@ -470,7 +525,7 @@ async function importWorkbookCSV(event) {
     const map = { medicines: 'MedicineID', sales: 'SaleID', credits: 'CreditID' }; const key = map[workbookTab];
     if (!data[0][key]) throw new Error('columns');
     if (!confirm(`Replace the ${workbookTab} demo tab with ${data.length} rows from ${file.name}?`)) return;
-    state[workbookTab] = data; saveState(); render(); notify('CSV imported into this browser demo.');
+    state[workbookTab] = data; if (workbookTab === 'medicines') ensureBarcodeFields(); saveState(); render(); notify('CSV imported into this browser demo.');
   } catch { notify('This CSV does not match the selected tab.'); }
 }
 start();
