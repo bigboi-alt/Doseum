@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#f5f8f5">
+  <title>PharmaTrack Demo</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="site.css"><link rel="stylesheet" href="demo.css">
+</head>
+<body class="demo-body">
+  <div class="demo-shell">
+    <aside class="app-sidebar">
+      <a href="index.html" class="brand app-brand"><span>pharmatrack<span class="brand-dot">.</span></span></a>
+      <div class="store-chip"><span class="store-icon">✳</span><div><b>Greenleaf Pharmacy</b><small>Demo workspace</small></div><span class="chevron">⌄</span></div>
+      <div class="side-label">WORKSPACE</div>
+      <nav class="app-nav" aria-label="Workspace">
+        <button data-page="dashboard" class="active"><span>◫</span> Overview <kbd>⌘ 1</kbd></button>
+        <button data-page="pos"><span>▣</span> Checkout <kbd>⌘ 2</kbd></button>
+        <button data-page="sales"><span>▤</span> Sales <kbd>⌘ 3</kbd></button>
+        <button data-page="inventory"><span>▦</span> Inventory <kbd>⌘ 4</kbd><i id="low-nav-count">0</i></button>
+        <button data-page="batches"><span>◷</span> Batches & expiry <kbd>⌘ 5</kbd><i id="expiry-nav-count" class="amber-count">0</i></button>
+        <button data-page="receivables"><span>₹</span> Receivables <kbd>⌘ 6</kbd></button>
+        <button data-page="analytics"><span>⌁</span> Reports <kbd>⌘ 7</kbd></button>
+        <button data-page="insights"><span>◒</span> Visual Insights</button>
+        <button data-page="calendar"><span>▦</span> Calendar</button>
+      </nav>
+      <div class="side-label csv-side-label">CSV RECORDS</div>
+      <nav class="app-nav csv-nav" aria-label="CSV records">
+        <button data-page="workbook"><span>▤</span> CSV Records <kbd>⌘ 8</kbd></button>
+      </nav>
+      <div class="sidebar-bottom"><div class="backup-note"><span>↻</span><div><b>Demo changes saved</b><small>Only in this browser</small></div></div><button class="sidebar-help" id="reset-data"><span>⟲</span> Restore sample data</button><a href="index.html" class="sidebar-help"><span>←</span> Back to product page</a><div class="user-chip"><span class="user-avatar">GL</span><div><b>Greenleaf Pharmacy</b><small>Local demo</small></div><span class="chevron">···</span></div></div>
+    </aside>
+
+    <main class="app-main">
+      <header class="app-topbar"><div class="breadcrumbs"><a href="index.html">PharmaTrack</a><span>/</span><b id="crumb-current">Overview</b><span class="demo-pill">INTERACTIVE DEMO</span></div><div class="top-actions"><button class="icon-button" id="global-search-button" title="Search medicines">⌕ <span>Search</span><kbd>/</kbd></button><button class="icon-button help-icon" title="Demo information">i</button><span class="top-avatar">GL</span></div></header>
+      <div id="demo-banner" class="demo-banner"><span class="banner-spark">✳</span><span><b>This is a demo workspace.</b> Try a sale or edit a cell. Your changes stay in this browser.</span><button id="dismiss-banner" aria-label="Dismiss">×</button></div>
+      <div id="page-root" class="page-root"></div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status"></div>
+  <div id="modal-root"></div>
+  <script src="demo-data.js"></script><script src="demo.js"></script>
+</body>
+</html>

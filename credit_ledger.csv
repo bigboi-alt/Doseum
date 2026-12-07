@@ -1,0 +1,10 @@
+CreditID,Date,CustomerName,AccountType,Contact,Description,TotalAmount,PaidAmount,BalanceDue,DueDate,Status
+CR001,2026-11-10 11:30:00,Apex Heart & Trauma Center,Hospital / B2B,9811023456,"Bulk Emergency Supply: Atorvastatin, Amlodipine, Aspirin (15 packs each)",45000.0,20000.0,25000.0,2026-12-10,PARTIAL
+CR002,2026-11-12 14:15:00,City Care Nursing Home,Hospital / B2B,9876543210,Augmentin 625mg (25 boxes) + Betadine Solution (20 bottles),18500.0,18500.0,0.0,2026-11-26,SETTLED
+CR003,2026-11-15 17:45:00,Dr. Rajesh Verma Clinic,Clinic / Doctor,9988776655,Insulin Glargine (10 pens) + Metformin 500mg (15 strips),12200.0,4000.0,8200.0,2026-11-25,OVERDUE
+CR004,2026-11-20 19:20:00,Sharma Chronic Care (Account #104),Patient / Retail,9810012345,"Monthly Chronic Regimen: Metformin 500mg, Losartan 50mg, Vitamin D3",3450.0,0.0,3450.0,2026-12-05,PENDING
+CR005,2026-11-22 16:00:00,Lifeline Orthopedic Hospital,Hospital / B2B,9811998877,Diclofenac Gel 30g (40 tubes) + Calcium + D3 (30 boxes),16300.0,6000.0,10300.0,2026-12-15,PARTIAL
+CR006,2026-11-25 10:30:00,Gupta Family Account,Patient / Retail,9871122334,"Cough Syrup (4 btls), Cetirizine (5 strips), Dolo 650mg (4 strips)",2180.0,0.0,2180.0,2026-12-08,PENDING
+CR007,2026-11-27 18:00:00,Sanjeevani Maternity Home,Hospital / B2B,9822334455,Iron Folic Acid (50 boxes) + Multivitamins (30 boxes) + ORS (100 sachets),22500.0,10000.0,12500.0,2026-12-20,PARTIAL
+CR008,2026-11-30 20:50:30,Apollo Diagnostics,Hospital / B2B,9811223344,50x Paracetamol + 30x Dolo,3500.0,3500.0,0.0,2026-12-15,SETTLED
+CR009,2026-11-30 21:50:10,Abeer,Clinic / Doctor,9876543210,beladona,200000.0,50000.0,150000.0,2027-01-09,PARTIAL

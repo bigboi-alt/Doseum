@@ -1,0 +1,117 @@
+SaleID,Date,MedicineID,Name,Category,Quantity,SellingPrice,TotalAmount
+S001,2026-11-01 00:00:00,M001,Paracetamol 500mg,Painkiller,10,25,250
+S002,2026-11-01 00:00:00,M003,Cetirizine 10mg,Antiallergy,5,20,100
+S003,2026-11-01 00:00:00,M008,Vitamin D3 60K,Vitamin,3,90,270
+S004,2026-11-02 00:00:00,M005,Pantoprazole 40mg,Antacid,8,55,440
+S005,2026-11-02 00:00:00,M012,Dolo 650mg,Painkiller,15,28,420
+S006,2026-11-02 00:00:00,M006,Metformin 500mg,Antidiabetic,20,38,760
+S007,2026-11-03 00:00:00,M002,Amoxicillin 250mg,Antibiotic,6,65,390
+S008,2026-11-03 00:00:00,M009,Cough Syrup 100ml,Cough-Cold,4,95,380
+S009,2026-11-03 00:00:00,M001,Paracetamol 500mg,Painkiller,12,25,300
+S010,2026-11-04 00:00:00,M007,Amlodipine 5mg,Cardiac,10,45,450
+S011,2026-11-04 00:00:00,M017,Multivitamin Tabs,Vitamin,5,120,600
+S012,2026-11-04 00:00:00,M010,ORS Sachets,Rehydration,25,15,375
+S013,2026-11-05 00:00:00,M013,Augmentin 625mg,Antibiotic,3,180,540
+S014,2026-11-05 00:00:00,M001,Paracetamol 500mg,Painkiller,8,25,200
+S015,2026-11-05 00:00:00,M021,Levothyroxine 50mcg,Thyroid,7,55,385
+S016,2026-11-06 00:00:00,M004,Azithromycin 500mg,Antibiotic,5,130,650
+S017,2026-11-06 00:00:00,M012,Dolo 650mg,Painkiller,20,28,560
+S018,2026-11-06 00:00:00,M015,Omeprazole 20mg,Antacid,10,48,480
+S019,2026-11-07 00:00:00,M006,Metformin 500mg,Antidiabetic,15,38,570
+S020,2026-11-07 00:00:00,M003,Cetirizine 10mg,Antiallergy,8,20,160
+S021,2026-11-07 00:00:00,M024,Calcium + D3,Vitamin,4,110,440
+S022,2026-11-08 00:00:00,M016,Atorvastatin 10mg,Cardiac,12,65,780
+S023,2026-11-08 00:00:00,M001,Paracetamol 500mg,Painkiller,10,25,250
+S024,2026-11-08 00:00:00,M019,Ranitidine 150mg,Antacid,8,30,240
+S025,2026-11-09 00:00:00,M020,Insulin Glargine,Antidiabetic,2,650,1300
+S026,2026-11-09 00:00:00,M011,Ibuprofen 400mg,Painkiller,6,32,192
+S027,2026-11-09 00:00:00,M029,Iron Folic Acid,Vitamin,10,35,350
+S028,2026-11-10 00:00:00,M002,Amoxicillin 250mg,Antibiotic,8,65,520
+S029,2026-11-10 00:00:00,M005,Pantoprazole 40mg,Antacid,5,55,275
+S030,2026-11-10 00:00:00,M028,Diclofenac Gel 30g,Painkiller,7,75,525
+S031,2026-11-11 00:00:00,M012,Dolo 650mg,Painkiller,18,28,504
+S032,2026-11-11 00:00:00,M009,Cough Syrup 100ml,Cough-Cold,6,95,570
+S033,2026-11-11 00:00:00,M014,Montelukast 10mg,Antiallergy,5,85,425
+S034,2026-11-12 00:00:00,M007,Amlodipine 5mg,Cardiac,8,45,360
+S035,2026-11-12 00:00:00,M006,Metformin 500mg,Antidiabetic,12,38,456
+S036,2026-11-12 00:00:00,M017,Multivitamin Tabs,Vitamin,3,120,360
+S037,2026-11-13 00:00:00,M001,Paracetamol 500mg,Painkiller,14,25,350
+S038,2026-11-13 00:00:00,M013,Augmentin 625mg,Antibiotic,4,180,720
+S039,2026-11-13 00:00:00,M010,ORS Sachets,Rehydration,20,15,300
+S040,2026-11-14 00:00:00,M022,Aspirin 75mg,Cardiac,15,18,270
+S041,2026-11-14 00:00:00,M003,Cetirizine 10mg,Antiallergy,10,20,200
+S042,2026-11-14 00:00:00,M008,Vitamin D3 60K,Vitamin,5,90,450
+S043,2026-11-15 00:00:00,M004,Azithromycin 500mg,Antibiotic,3,130,390
+S044,2026-11-15 00:00:00,M012,Dolo 650mg,Painkiller,10,28,280
+S045,2026-11-15 00:00:00,M023,Losartan 50mg,Cardiac,6,52,312
+S046,2026-11-16 00:00:00,M006,Metformin 500mg,Antidiabetic,18,38,684
+S047,2026-11-16 00:00:00,M015,Omeprazole 20mg,Antacid,7,48,336
+S048,2026-11-16 00:00:00,M021,Levothyroxine 50mcg,Thyroid,5,55,275
+S049,2026-11-17 00:00:00,M001,Paracetamol 500mg,Painkiller,20,25,500
+S050,2026-11-17 00:00:00,M002,Amoxicillin 250mg,Antibiotic,5,65,325
+S051,2026-11-17 00:00:00,M011,Ibuprofen 400mg,Painkiller,8,32,256
+S052,2026-11-18 00:00:00,M020,Insulin Glargine,Antidiabetic,1,650,650
+S053,2026-11-18 00:00:00,M009,Cough Syrup 100ml,Cough-Cold,5,95,475
+S054,2026-11-18 00:00:00,M016,Atorvastatin 10mg,Cardiac,10,65,650
+S055,2026-11-19 00:00:00,M005,Pantoprazole 40mg,Antacid,6,55,330
+S056,2026-11-19 00:00:00,M012,Dolo 650mg,Painkiller,12,28,336
+S057,2026-11-19 00:00:00,M029,Iron Folic Acid,Vitamin,8,35,280
+S058,2026-11-20 00:00:00,M007,Amlodipine 5mg,Cardiac,5,45,225
+S059,2026-11-20 00:00:00,M003,Cetirizine 10mg,Antiallergy,6,20,120
+S060,2026-11-20 00:00:00,M013,Augmentin 625mg,Antibiotic,2,180,360
+S061,2026-11-21 00:00:00,M001,Paracetamol 500mg,Painkiller,16,25,400
+S062,2026-11-21 00:00:00,M006,Metformin 500mg,Antidiabetic,10,38,380
+S063,2026-11-21 00:00:00,M024,Calcium + D3,Vitamin,6,110,660
+S064,2026-11-22 00:00:00,M004,Azithromycin 500mg,Antibiotic,4,130,520
+S065,2026-11-22 00:00:00,M019,Ranitidine 150mg,Antacid,12,30,360
+S066,2026-11-22 00:00:00,M028,Diclofenac Gel 30g,Painkiller,5,75,375
+S067,2026-11-23 00:00:00,M012,Dolo 650mg,Painkiller,15,28,420
+S068,2026-11-23 00:00:00,M010,ORS Sachets,Rehydration,18,15,270
+S069,2026-11-23 00:00:00,M014,Montelukast 10mg,Antiallergy,7,85,595
+S070,2026-11-24 00:00:00,M017,Multivitamin Tabs,Vitamin,4,120,480
+S071,2026-11-24 00:00:00,M002,Amoxicillin 250mg,Antibiotic,6,65,390
+S072,2026-11-24 00:00:00,M022,Aspirin 75mg,Cardiac,10,18,180
+S073,2026-11-25 00:00:00,M001,Paracetamol 500mg,Painkiller,10,25,250
+S074,2026-11-25 00:00:00,M005,Pantoprazole 40mg,Antacid,8,55,440
+S075,2026-11-25 00:00:00,M008,Vitamin D3 60K,Vitamin,4,90,360
+S076,2026-11-26 00:00:00,M006,Metformin 500mg,Antidiabetic,14,38,532
+S077,2026-11-26 00:00:00,M009,Cough Syrup 100ml,Cough-Cold,7,95,665
+S078,2026-11-26 00:00:00,M021,Levothyroxine 50mcg,Thyroid,4,55,220
+S079,2026-11-27 00:00:00,M016,Atorvastatin 10mg,Cardiac,8,65,520
+S080,2026-11-27 00:00:00,M012,Dolo 650mg,Painkiller,10,28,280
+S081,2026-11-27 00:00:00,M003,Cetirizine 10mg,Antiallergy,5,20,100
+S082,2026-11-28 00:00:00,M013,Augmentin 625mg,Antibiotic,3,180,540
+S083,2026-11-28 00:00:00,M007,Amlodipine 5mg,Cardiac,6,45,270
+S084,2026-11-28 00:00:00,M029,Iron Folic Acid,Vitamin,12,35,420
+S085,2026-11-29 00:00:00,M001,Paracetamol 500mg,Painkiller,18,25,450
+S086,2026-11-29 00:00:00,M004,Azithromycin 500mg,Antibiotic,5,130,650
+S087,2026-11-29 00:00:00,M015,Omeprazole 20mg,Antacid,9,48,432
+S088,2026-11-29 00:00:00,M020,Insulin Glargine,Antidiabetic,2,650,1300
+S089,2026-11-30 00:00:00,M012,Dolo 650mg,Painkiller,14,28,392
+S090,2026-11-30 00:00:00,M006,Metformin 500mg,Antidiabetic,16,38,608
+S091,2026-11-30,M001,Paracetamol 500mg,Painkiller,50,25,1250
+S092,2026-10-05 10:30:00,M006,Metformin 500mg,Antidiabetic,25,38,950
+S093,2026-10-08 14:20:00,M007,Amlodipine 5mg,Cardiac,20,45,900
+S094,2026-10-12 11:15:00,M016,Atorvastatin 10mg,Cardiac,15,65,975
+S095,2026-10-15 16:45:00,M009,Cough Syrup 100ml,Cough-Cold,12,95,1140
+S096,2026-10-19 12:10:00,M001,Paracetamol 500mg,Painkiller,30,25,750
+S097,2026-10-22 17:30:00,M012,Dolo 650mg,Painkiller,25,28,700
+S098,2026-10-25 15:00:00,M004,Azithromycin 500mg,Antibiotic,8,130,1040
+S099,2026-10-28 18:20:00,M020,Insulin Glargine,Antidiabetic,3,650,1950
+S100,2026-10-30 19:40:00,M010,ORS Sachets,Rehydration,20,15,300
+S101,2026-09-04 11:00:00,M006,Metformin 500mg,Antidiabetic,30,38,1140
+S102,2026-09-09 15:30:00,M017,Multivitamin Tabs,Vitamin,10,120,1200
+S103,2026-09-14 16:15:00,M007,Amlodipine 5mg,Cardiac,25,45,1125
+S104,2026-09-18 10:45:00,M001,Paracetamol 500mg,Painkiller,20,25,500
+S105,2026-09-22 14:00:00,M016,Atorvastatin 10mg,Cardiac,18,65,1170
+S106,2026-09-27 18:50:00,M024,Calcium + D3,Vitamin,12,110,1320
+S107,2026-08-05 10:15:00,M006,Metformin 500mg,Antidiabetic,25,38,950
+S108,2026-08-12 16:30:00,M002,Amoxicillin 250mg,Antibiotic,15,65,975
+S109,2026-08-19 12:00:00,M007,Amlodipine 5mg,Cardiac,20,45,900
+S110,2026-08-25 17:15:00,M012,Dolo 650mg,Painkiller,18,28,504
+S111,2026-07-10 11:30:00,M006,Metformin 500mg,Antidiabetic,35,38,1330
+S112,2026-07-22 15:45:00,M016,Atorvastatin 10mg,Cardiac,20,65,1300
+S113,2026-06-15 14:20:00,M001,Paracetamol 500mg,Painkiller,40,25,1000
+S114,2026-06-28 17:00:00,M007,Amlodipine 5mg,Cardiac,25,45,1125
+S115,2026-05-14 10:50:00,M006,Metformin 500mg,Antidiabetic,30,38,1140
+S116,2026-05-25 16:10:00,M010,ORS Sachets,Rehydration,50,15,750

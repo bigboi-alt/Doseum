@@ -1,0 +1,33 @@
+MedicineID,Name,Category,Manufacturer,BatchNo,MfgDate,ExpiryDate,CostPrice,SellingPrice,Stock
+M001,Paracetamol 500mg,Painkiller,Cipla,B1001,2025-06-15,2027-06-15,18.0,25.0,300
+M002,Amoxicillin 250mg,Antibiotic,Sun Pharma,B1002,2025-03-10,2026-09-10,45.0,65.0,120
+M003,Cetirizine 10mg,Antiallergy,Dr Reddy,B1003,2025-07-20,2027-07-20,12.0,20.0,500
+M004,Azithromycin 500mg,Antibiotic,Cipla,B1004,2025-01-05,2026-07-05,90.0,130.0,80
+M005,Pantoprazole 40mg,Antacid,Mankind,B1005,2025-08-12,2027-08-12,35.0,55.0,200
+M006,Metformin 500mg,Antidiabetic,USV,B1006,2025-04-18,2027-04-18,22.0,38.0,450
+M007,Amlodipine 5mg,Cardiac,Torrent,B1007,2025-05-25,2027-05-25,28.0,45.0,300
+M008,Vitamin D3 60K,Vitamin,Mankind,B1008,2025-09-01,2027-09-01,55.0,90.0,180
+M009,Cough Syrup 100ml,Cough-Cold,Dabur,B1009,2025-10-10,2026-10-10,60.0,95.0,150
+M010,ORS Sachets,Rehydration,FDC,B1010,2025-11-05,2027-11-05,8.0,15.0,600
+M011,Ibuprofen 400mg,Painkiller,Cipla,B1011,2025-02-14,2026-08-14,20.0,32.0,90
+M012,Dolo 650mg,Painkiller,Micro Labs,B1012,2025-07-01,2027-07-01,15.0,28.0,420
+M013,Augmentin 625mg,Antibiotic,GSK,B1013,2025-04-20,2026-04-20,120.0,180.0,45
+M014,Montelukast 10mg,Antiallergy,Sun Pharma,B1014,2025-06-30,2027-06-30,55.0,85.0,170
+M015,Omeprazole 20mg,Antacid,Dr Reddy,B1015,2025-08-22,2027-08-22,30.0,48.0,250
+M016,Atorvastatin 10mg,Cardiac,Zydus,B1016,2025-03-15,2027-03-15,40.0,65.0,200
+M017,Multivitamin Tabs,Vitamin,Abbott,B1017,2025-09-10,2027-09-10,70.0,120.0,160
+M018,Betadine 50ml,Antiseptic,Win Medicare,B1018,2025-05-05,2027-05-05,42.0,68.0,130
+M019,Ranitidine 150mg,Antacid,Cadila,B1019,2024-12-01,2026-12-01,18.0,30.0,320
+M020,Insulin Glargine,Antidiabetic,Sanofi,B1020,2025-10-20,2026-10-20,480.0,650.0,25
+M021,Levothyroxine 50mcg,Thyroid,Abbott,B1021,2025-07-15,2027-07-15,35.0,55.0,210
+M022,Aspirin 75mg,Cardiac,Bayer,B1022,2025-01-20,2026-05-20,10.0,18.0,380
+M023,Losartan 50mg,Cardiac,Torrent,B1023,2025-06-10,2027-06-10,32.0,52.0,190
+M024,Calcium + D3,Vitamin,Shelcal,B1024,2025-08-05,2027-08-05,65.0,110.0,140
+M025,Loperamide 2mg,Antidiarrheal,Johnson,B1025,2025-09-18,2027-09-18,15.0,28.0,100
+M026,Ciprofloxacin 500mg,Antibiotic,Ranbaxy,B1026,2025-02-28,2026-08-28,50.0,78.0,70
+M027,Salbutamol Inhaler,Respiratory,Cipla,B1027,2025-04-10,2026-04-10,110.0,165.0,35
+M028,Diclofenac Gel 30g,Painkiller,Novartis,B1028,2025-11-01,2027-11-01,48.0,75.0,220
+M029,Iron Folic Acid,Vitamin,Alkem,B1029,2025-07-25,2027-07-25,20.0,35.0,300
+M030,Glucose Powder 500g,Rehydration,Glucon-D,B1030,2025-10-15,2027-10-15,85.0,130.0,180
+M031,Combiflam 400mg,Painkiller,Sanofi India,B1031,2026-11-01,2028-11-01,28.5,42.0,150
+M032,beladona 30mg,Cough-Cold,German,B1032,2026-11-01,2028-11-01,250.0,300.0,350
